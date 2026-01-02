@@ -1,0 +1,188 @@
+================================================================================
+                   TODO APP - QUICK START TESTING GUIDE
+================================================================================
+
+📍 LOCATION: /Users/apple/Desktop/todo-app
+
+================================================================================
+🚀 START INTERACTIVE TESTING (RECOMMENDED)
+================================================================================
+
+1. Open Terminal
+2. Navigate to project:
+   cd /Users/apple/Desktop/todo-app
+
+3. Activate virtual environment:
+   source venv/bin/activate
+
+4. Run interactive testing script:
+   python3 test_cli.py
+
+5. Follow the menu prompts to test all features!
+
+================================================================================
+📋 WHAT YOU'LL BE ABLE TO DO
+================================================================================
+
+Menu Option 1: ADD A TASK
+  - Enter task title
+  - Enter description (optional)
+  - See confirmation with Task ID
+  - View updated task list automatically
+
+Menu Option 2: LIST ALL TASKS
+  - See formatted table with:
+    ✓ Task ID
+    ✓ Status ([ ] incomplete or [✓] complete)
+    ✓ Title
+    ✓ Description
+  - See total count (X complete, Y incomplete)
+
+Menu Option 3: UPDATE A TASK
+  - Choose task ID from list
+  - Update title, description, or both
+  - See updated task immediately
+  - View full updated list
+
+Menu Option 4: TOGGLE STATUS
+  - Choose task ID from list
+  - Mark as complete/incomplete
+  - See status change instantly
+  - View updated list with new status
+
+Menu Option 5: DELETE A TASK
+  - Choose task ID from list
+  - Confirm deletion
+  - See task removed
+  - View updated list
+
+Menu Option 0: EXIT
+  - End testing session
+
+================================================================================
+✅ WHAT TO VERIFY WHILE TESTING
+================================================================================
+
+When Adding Tasks:
+  ✓ Each task gets unique ID (1, 2, 3...)
+  ✓ Title and description saved correctly
+  ✓ Status defaults to "incomplete"
+  ✓ Empty title is rejected
+  ✓ Title > 100 chars is rejected
+  ✓ Description > 500 chars is rejected
+
+When Listing Tasks:
+  ✓ All tasks appear in table
+  ✓ IDs are sequential
+  ✓ Status shows [ ] for incomplete
+  ✓ Status shows [✓] for complete
+  ✓ Total count is accurate
+  ✓ Empty list shows "No tasks found"
+
+When Updating Tasks:
+  ✓ Can update title only
+  ✓ Can update description only
+  ✓ Can update both together
+  ✓ ID doesn't change
+  ✓ Status doesn't change
+  ✓ Invalid inputs are rejected
+
+When Toggling Status:
+  ✓ [ ] changes to [✓]
+  ✓ [✓] changes back to [ ]
+  ✓ Can toggle multiple times
+  ✓ Title/description stay same
+  ✓ Invalid ID is rejected
+
+When Deleting Tasks:
+  ✓ Task is completely removed
+  ✓ Other tasks unaffected
+  ✓ Can't access deleted task
+  ✓ List updates correctly
+  ✓ Invalid ID is rejected
+
+================================================================================
+🎯 SAMPLE TEST SCENARIO
+================================================================================
+
+Step 1: Add 3 tasks
+  - "Buy groceries" with description "Milk, eggs, bread"
+  - "Complete assignment" (no description)
+  - "Call dentist" with description "Schedule checkup"
+
+Step 2: List all tasks
+  - Verify you see 3 tasks with IDs 1, 2, 3
+  - All should show [ ] status
+
+Step 3: Update task 1
+  - Change title to "Buy groceries and snacks"
+  - Verify description unchanged
+
+Step 4: Toggle task 2
+  - Mark as complete
+  - Verify it shows [✓]
+
+Step 5: Toggle task 2 again
+  - Mark as incomplete
+  - Verify it shows [ ]
+
+Step 6: Delete task 2
+  - Confirm deletion
+  - Verify only tasks 1 and 3 remain
+
+Step 7: List final tasks
+  - Should see 2 tasks (IDs 1 and 3)
+  - Task 2 should be gone
+
+================================================================================
+🛠️ TROUBLESHOOTING
+================================================================================
+
+Problem: "ModuleNotFoundError: No module named 'src'"
+Solution: Make sure you're in the project directory and venv is activated
+  cd /Users/apple/Desktop/todo-app
+  source venv/bin/activate
+
+Problem: "command not found: python3"
+Solution: Try using 'python' instead
+  python test_cli.py
+
+Problem: Virtual environment not found
+Solution: Recreate it
+  python3 -m venv venv
+  source venv/bin/activate
+  pip install -e ".[dev]"
+
+================================================================================
+📊 OTHER TESTING OPTIONS
+================================================================================
+
+Option A: Run automated demo
+  python3 demo.py
+
+Option B: Run automated tests
+  pytest tests/ -v
+
+Option C: Python interactive session
+  python3
+  >>> from src.storage import *
+  >>> from src.cli import *
+  >>> # Test commands here
+
+================================================================================
+💡 KEY ADVANTAGES OF test_cli.py
+================================================================================
+
+✅ State persists throughout session
+✅ See results immediately after each action
+✅ Menu-driven (no need to remember commands)
+✅ Shows full task list after each operation
+✅ Confirms operations before executing
+✅ Beginner-friendly interface
+✅ Perfect for manual verification
+
+================================================================================
+
+Ready? Just run: python3 test_cli.py
+
+================================================================================
